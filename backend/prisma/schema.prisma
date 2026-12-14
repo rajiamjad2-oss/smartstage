@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Stage {
+
+  id          Int    @id @default(autoincrement())
+
+  titre       String @db.VarChar(150)
+
+  entreprise  String @db.VarChar(100)
+
+  ville       String @db.VarChar(100)
+
+  domaine     String @db.VarChar(100)
+
+  duree       String @db.VarChar(50)
+
+  description String @db.LongText
+
+  @@map("stages")
+} 
