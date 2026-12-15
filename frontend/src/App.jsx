@@ -17,6 +17,7 @@ export default function App() {
 
   const [stages, setStages] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
   const [ville, setVille] = useState('')
@@ -58,15 +59,17 @@ export default function App() {
     try {
 
       setLoading(true)
+      setLoadError('')
       setError('')
 
       const data = await getStages()
 
       setStages(data)
+      setVille(current => data.some(stage => stage.ville === current) ? current : '')
 
     } catch (err) {
 
-      setError(err.message)
+      setLoadError(err.message)
 
     } finally {
 
@@ -172,7 +175,7 @@ export default function App() {
 
           {/* Q7 : Filtrage par ville */}
 
-          <select
+          <select aria-label="Filtrer par ville"
             value={ville}
             onChange={e => setVille(e.target.value)}
             className="border rounded p-3 bg-white"
@@ -212,16 +215,16 @@ export default function App() {
 
         {/* Gestion des erreurs */}
 
-        {error && (
-          <p className="text-red-600">
-            {error}
+        {(error || loadError) && (
+          <p role="alert" className="text-red-600">
+            {error || loadError}
           </p>
         )}
 
 
         {/* Q8 : Nombre de résultats */}
 
-        {!loading && (
+        {!loading && !loadError && (
 
           <>
 
@@ -264,7 +267,7 @@ export default function App() {
 
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4">
 
-            <div className="bg-white p-8 rounded-xl w-full max-w-lg">
+            <div role="dialog" aria-modal="true" aria-label={selectedStage.titre} className="bg-white p-8 rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto break-words">
 
               <h2 className="text-2xl font-bold">
                 {selectedStage.titre}

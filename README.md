@@ -1,4 +1,4 @@
-﻿# SmartStage
+# SmartStage
 
 **Nom et prénom — RAJI AMJAD**  
 Bachelor 2IADS · M117 Architecture Web pour IA · EST Béni Mellal
@@ -39,7 +39,7 @@ pnpm exec prisma generate
 5. Lancer NestJS dans le terminal du backend.
 
 ```powershell
-pnpm start:dev
+pnpm run dev
 ```
 
 6. Dans un second terminal ouvert à la racine, démarrer React.
@@ -47,7 +47,7 @@ pnpm start:dev
 ```powershell
 cd frontend
 pnpm install --frozen-lockfile
-pnpm dev --port 5173 --strictPort
+pnpm run dev
 ```
 
 Ouvrir http://localhost:5173. L’API écoute sur http://localhost:3000. Pour changer ces adresses, configurer `VITE_API_URL` côté frontend et `FRONTEND_ORIGIN` et `PORT` côté backend.
@@ -67,6 +67,12 @@ Pour tester un ajout, envoyer un corps JSON avec `titre`, `entreprise`, `ville`,
 
 ## Captures
 
-![Liste des cinq offres sur ordinateur](docs/offres.png)
+**Avant l’ajout**, SmartStage affiche les cinq offres initiales.
+
+![Accueil de SmartStage avec les cinq offres](docs/offres-avant.png)
+
+**Après l’ajout du stage MLOps**, le compteur passe à six et la nouvelle offre apparaît dans la liste.
+
+![Six offres affichées, dont le stage MLOps à Béni Mellal](docs/offres-apres.png)
 
 ![Détails d’une offre sur mobile](docs/details-mobile.png)
